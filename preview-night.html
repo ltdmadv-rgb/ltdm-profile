@@ -1282,7 +1282,7 @@ html.wn #stage>.sw:not(:first-child) .meta.fo{color:#cfe0ff!important}
 html.wn #stage .s .ixg>.ix,html.wn #stage .s .infg>.row,html.wn #stage .s .tmg>.row,html.wn #stage .s .prs .prst,html.wn #stage .s .ctw{box-shadow:0 24px 60px rgba(0,4,18,.55),inset 0 1px 0 rgba(255,255,255,.08),0 0 0 1px rgba(255,120,200,.07),0 -1px 18px -6px rgba(255,90,170,.25)!important}
 /* ---------- santa on the rope ---------- */
 .nrope{position:absolute;left:630px;top:-40px;width:250px;z-index:0;pointer-events:none;transform-origin:60.8% 0;transform:translateY(-110%);transition:transform 2.2s cubic-bezier(.2,.9,.25,1.08)}
-.nrope .r{display:block;margin-left:calc(60.8% - 7.5px);width:15px;height:var(--rl,560px);background:url(img/n-rope.webp) center top/100% auto repeat-y;filter:drop-shadow(0 4px 6px rgba(0,0,0,.35))}
+.nrope .r{display:block;margin-left:57.5%;width:6.64%;height:var(--rl,560px);background:url(img/n-rope.webp) center top/100% auto repeat-y;filter:drop-shadow(0 4px 6px rgba(0,0,0,.35))}
 .nrope img{display:block;width:100%;margin-top:-2px;filter:drop-shadow(0 18px 24px rgba(0,0,0,.45))}
 .s.win .nrope{transform:translateY(0)}
 .nrope .sw2{transform-origin:60.8% 0;animation:nsw 5.5s 2.4s ease-in-out infinite}
@@ -1291,7 +1291,7 @@ html.wn #stage .s .ixg>.ix,html.wn #stage .s .infg>.row,html.wn #stage .s .tmg>.
 html.wn .wbg i{background-image:url(img/n-bgm.jpg);background-position:center 70%}
 .nmoon{left:12%;top:5%;width:160px;height:160px;margin:-80px 0 0 -80px}
 .nglow.p{width:260px;height:110px}.nglow.c{width:240px;height:100px}
-.nrope{left:6%;top:auto;bottom:24px;width:118px;--rl:520px}
+.nrope{left:6%;top:auto;bottom:24px;width:118px;--rl:100px}
 html.wn .wsk::after{height:110px}
 }
 @media (prefers-reduced-motion:reduce){.nmoon,.nglow,.nrope .sw2{animation:none}.nrope{transition:none;transform:none}}
@@ -1306,10 +1306,12 @@ if(document.readyState==='complete')setTimeout(go,60);else addEventListener('loa
 html.wn{background:#071a40!important}
 html.wn body,html.wn #stage,html.wn #stage>.sw,html.wn #stage>.sw>section.s,html.wn #stage>.sw:first-child section.s{background:transparent!important}
 html.wn section.s.case{background:linear-gradient(180deg,#05122f 0%,#09204c 55%,#0d2b62 100%)!important}
-#nsnow{position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh;z-index:-1;pointer-events:none;background:linear-gradient(180deg,#05122f 0%,#09204c 55%,#0d2b62 100%)}
+#nsnow{position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh;z-index:-1;pointer-events:none;background:#081d47}
 html.wn .wsk,html.wn .nmoon,html.wn .nglow,html.wn .skyw,html.wn .tmbg,html.wn .stz-w,html.wn .hgrid,html.wn .shoot,html.wn .vline,html.wn .xspk,html.wn .au,html.wn .xg{display:none!important}
+/* section divisions: each section is its own plain panel, light at the top and dark at the bottom, with a hairline edge */
+html.wn #stage>.sw:not(:first-child)>section.s:not(.case){background:linear-gradient(180deg,rgba(38,104,205,.5) 0%,rgba(20,66,146,.34) 34%,rgba(4,16,46,.5) 76%,rgba(2,9,30,.78) 100%)!important;box-shadow:inset 0 1px 0 rgba(170,210,255,.38)}
 html.wn .wbg::after,html.wn section.s::before{display:none!important}
-html.wn .wbg i{inset:auto 0 -1px 0;height:auto;aspect-ratio:2048/455;background:url(img/n-slope.webp) center bottom/100% 100% no-repeat!important;animation:none;-webkit-mask-image:linear-gradient(#000 72%,transparent);mask-image:linear-gradient(#000 72%,transparent)}
+html.wn .wbg i{inset:auto 0 -1px 0;height:auto;aspect-ratio:2048/455;background:url(img/n-slope.webp) center bottom/100% 100% no-repeat!important;animation:none}
 @media (max-width:1199px),(max-height:500px){html.wn .wbg i{aspect-ratio:905/489;background-image:url(img/n-slopem.webp)!important}}
 </style>
 <script id="nclean-js">(function(){
