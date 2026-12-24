@@ -1225,9 +1225,9 @@ html.wt #fxnav.s{background:linear-gradient(180deg,rgba(12,50,120,.5),rgba(12,50
 html.wt #stage>.sw:not(:first-child) .meta.fo{color:#0b2350!important}
 html.wt #stage>.sw:not(:first-child) .meta.fo *{color:inherit!important}
 /* ---------- heading reveal transition ---------- */
-html.wt .s .t{clip-path:inset(0 0 100% 0);transform:translateY(34px);filter:blur(8px);opacity:0}
+html.wt .s:not(.case) .t{clip-path:inset(0 0 100% 0);transform:translateY(34px);filter:blur(8px);opacity:0}
 html.wt .s.win .t{clip-path:inset(-20% -5% -20% -5%);transform:none;filter:none;opacity:1;transition:clip-path 1.1s cubic-bezier(.7,0,.2,1),transform 1.1s cubic-bezier(.2,.8,.2,1),filter 1.1s,opacity .6s}
-html.wt .s .lab{opacity:0;transform:translateX(-16px)}
+html.wt .s:not(.case) .lab{opacity:0;transform:translateX(-16px)}
 html.wt .s.win .lab{opacity:1;transform:none;transition:opacity .9s .25s,transform .9s .25s cubic-bezier(.2,.8,.2,1)}
 /* ---------- A: frost-glass cards ---------- */
 html.wa .glass,html.wa .mqt,html.wa .evc,html.wa .cbar,html.wa #stage .s .tmg>.row,html.wa #stage .s .prs .prst,html.wa #stage .s .ctw,html.wa #stage .s .infg>.row,html.wa #stage .s .ixg>.ix{background:linear-gradient(150deg,rgba(255,255,255,.2),rgba(255,255,255,.06) 55%,rgba(255,255,255,.1))!important;border:1px solid rgba(255,255,255,.32)!important;-webkit-backdrop-filter:blur(18px) saturate(140%)!important;backdrop-filter:blur(18px) saturate(140%)!important;box-shadow:0 24px 60px -18px rgba(4,22,64,.55),inset 0 1px 0 rgba(255,255,255,.35)!important}
@@ -1250,7 +1250,7 @@ function go(){var secs=[].slice.call(document.querySelectorAll('#stage>.sw secti
 var L=secs[0];
 if(!L.querySelector('.wbg')){var b=document.createElement('div');b.className='wbg';b.innerHTML='<i></i>';L.insertBefore(b,L.firstChild)}
 var w=L.querySelector('.xlgw')||(L.querySelector('img.lgo:not(.meta img)'));var col=L.querySelector('.cbar')&&L.querySelector('.cbar').parentElement;
-if(col&&!col.querySelector('.wtag')){var t=document.createElement('div');t.className='wtag';t.innerHTML='We don\u2019t just do marketing.<b>We drive growth<i>.</i></b>';col.insertBefore(t,col.querySelector('.cbar'))}
+if(col&&!col.querySelector('.wtag')&&!document.documentElement.classList.contains('wn')){var t=document.createElement('div');t.className='wtag';t.innerHTML='We don\u2019t just do marketing.<b>We drive growth<i>.</i></b>';col.insertBefore(t,col.querySelector('.cbar'))}
 if(!L.querySelector('.winfo')){var f=document.createElement('div');f.className='winfo';f.innerHTML='<div><b>Strategy</b>Brand &amp; go-to-market</div><div><b>Content</b>Creative that performs</div><div><b>Performance</b>Paid media &amp; analytics</div><div><b>Markets</b>Saudi Arabia, Egypt &amp; the GCC</div>';L.appendChild(f)}
 secs.slice(1).forEach(function(s){if(!s.querySelector(':scope>.wsk')){var k=document.createElement('div');k.className='wsk';s.insertBefore(k,s.firstChild)}});
 L.classList.add('win');
