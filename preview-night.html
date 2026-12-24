@@ -1311,8 +1311,31 @@ html.wn .wsk,html.wn .nmoon,html.wn .nglow,html.wn .skyw,html.wn .tmbg,html.wn .
 /* section divisions: each section is its own plain panel, light at the top and dark at the bottom, with a hairline edge */
 html.wn #stage>.sw:not(:first-child)>section.s:not(.case){background:linear-gradient(180deg,rgba(38,104,205,.5) 0%,rgba(20,66,146,.34) 34%,rgba(4,16,46,.5) 76%,rgba(2,9,30,.78) 100%)!important;box-shadow:inset 0 1px 0 rgba(170,210,255,.38)}
 html.wn .wbg::after,html.wn section.s::before{display:none!important}
-html.wn .wbg i{inset:auto 0 -1px 0;height:auto;aspect-ratio:2048/455;background:url(img/n-slope.webp) center bottom/100% 100% no-repeat!important;animation:none}
-@media (max-width:1199px),(max-height:500px){html.wn .wbg i{aspect-ratio:905/489;background-image:url(img/n-slopem.webp)!important}}
+html.wn .wbg i{inset:auto 0 -1px 0;height:auto;aspect-ratio:2048/446;background:url(img/n-hill.webp) center bottom/100% 100% no-repeat!important;animation:none}
+@media (max-width:1199px),(max-height:500px){html.wn .wbg i{aspect-ratio:720/546;background-image:url(img/n-hillm.webp)!important}}
+
+/* santa riding down the hill */
+.nride{position:absolute;left:1240px;bottom:112px;width:440px;z-index:3;pointer-events:none;transform:translate(860px,-250px) rotate(-3deg);opacity:0;animation:nrin 3.4s .7s cubic-bezier(.16,.72,.22,1) forwards}
+.nride .rdgl{animation:nrgl 1.5s 0s ease-in-out infinite;transform-origin:50% 90%}
+.nride .rddr{animation:nrdr 8s 4.2s ease-in-out infinite}
+.nride img{display:block;width:100%;height:auto;filter:drop-shadow(0 10px 14px rgba(4,14,50,.35))}
+.nride .rdsh{position:absolute;left:4%;right:4%;bottom:-3%;height:11%;border-radius:50%;background:radial-gradient(closest-side,rgba(20,38,110,.62),rgba(20,38,110,0));transform:rotate(-5deg);animation:nrsh 1.5s ease-in-out infinite}
+.nride .rdpf{position:absolute;border-radius:50%;background:radial-gradient(circle,#fff 0,rgba(238,244,255,.8) 40%,rgba(225,235,255,0) 72%);opacity:0;animation:nrpf 1.5s linear infinite}
+@keyframes nrin{0%{opacity:0}12%{opacity:1}100%{opacity:1;transform:none}}
+@keyframes nrgl{0%,100%{transform:translateY(0) rotate(-1.4deg)}50%{transform:translateY(-3.4%) rotate(1.4deg)}}
+@keyframes nrdr{0%,100%{transform:translate(0,0)}50%{transform:translate(-22px,5px)}}
+@keyframes nrsh{0%,100%{opacity:1;transform:rotate(-5deg) scale(1)}50%{opacity:.6;transform:rotate(-5deg) scale(.9)}}
+@keyframes nrpf{0%{opacity:0;transform:translate(0,0) scale(.4)}14%{opacity:.95}100%{opacity:0;transform:translate(var(--px),var(--py)) scale(1.5)}}
+html.wn .winfo,html.wn .winfo b{color:#07183f;text-shadow:none}
+html.wn .wbg i{left:0;right:auto;width:118%;bottom:-34px}
+@media (max-width:1199px),(max-height:500px){
+html.wn .wbg i{width:122%;bottom:-24px}
+.nride{left:15%;bottom:128px;width:min(58vw,26vh,440px);transform:translate(110vw,-130px) rotate(-3deg)}
+}
+@media (min-width:700px) and (max-width:1199px){html.wn .wbg i{width:150%;bottom:-230px}.nride{left:13%;bottom:160px;width:min(48vw,35vh)}}
+/* phone held sideways: low hill, small rider on the right */
+@media (max-height:500px) and (orientation:landscape){html.wn .wbg i{width:118%!important;aspect-ratio:2048/446!important;bottom:-60px!important;background-image:url(img/n-hill.webp)!important}.nride{left:auto;right:6%;bottom:70px;width:150px}html.wn .winfo{display:none}}
+@media (prefers-reduced-motion:reduce){.nride,.nride *{animation:none!important}.nride{opacity:1;transform:none}}
 </style>
 <script id="nclean-js">(function(){
 var lite=matchMedia('(pointer:coarse),(max-width:1199px)').matches,still=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -1337,5 +1360,10 @@ if(f.t===2){x.save();x.translate(f.x,f.y);x.rotate(f.o);x.drawImage(f.k,-f.r,-f.
 addEventListener('resize',function(){size();if(still)draw(0)});if(still){draw(0);return}
 var on=true,last=0;function loop(t){if(!on)return;requestAnimationFrame(loop);if(lite&&t-last<30)return;var d=Math.min(50,t-last||16)/16;last=t;draw(d)}
 requestAnimationFrame(loop);document.addEventListener('visibilitychange',function(){var v=!document.hidden;if(v&&!on){on=true;last=0;requestAnimationFrame(loop)}else on=v})}
+function ride(){var L=document.querySelector('#stage>.sw:first-child section.s');if(!L||L.querySelector('.nride'))return;var d=document.createElement('div');d.className='nride';var h='<div class="rddr"><i class="rdsh"></i><div class="rdgl"><img src="img/n-ride.webp" alt="" decoding="async"></div>';
+/* powder kicked up behind each hoof */
+[[6,88],[13,95],[60,86],[95,76]].forEach(function(f,n){for(var i=0;i<(lite?4:7);i++){var z=(lite?5:8)+Math.random()*(lite?9:17);h+='<b class="rdpf" style="left:'+(f[0]+Math.random()*7).toFixed(1)+'%;top:'+(f[1]+Math.random()*4).toFixed(1)+'%;width:'+z.toFixed(0)+'px;height:'+z.toFixed(0)+'px;--px:'+(20+Math.random()*(lite?45:85)).toFixed(0)+'px;--py:-'+(8+Math.random()*(lite?28:55)).toFixed(0)+'px;animation-delay:-'+(n*.32+Math.random()*.9).toFixed(2)+'s"></b>'}});
+d.innerHTML=h+'</div>';L.appendChild(d)}
+if(document.readyState==='complete')setTimeout(ride,80);else addEventListener('load',function(){setTimeout(ride,80)});
 if(document.readyState!=='loading')go();else addEventListener('DOMContentLoaded',go)})();</script>
 <style id="brx-scroll">.brx .batabs{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;scroll-behavior:smooth;-webkit-mask:linear-gradient(90deg,#000 0,#000 calc(100% - 60px),transparent);mask:linear-gradient(90deg,#000 0,#000 calc(100% - 60px),transparent);padding-right:50px}.brx .batabs::-webkit-scrollbar{display:none}.brx .bat.brt{flex:0 0 auto!important;min-width:188px}.brx .bat.brt .brn{white-space:nowrap}@media (max-width:600px){.brx .bat.brt{min-width:160px}}</style><script>(function(){document.querySelectorAll('.brx .batabs').forEach(function(t){t.addEventListener('wheel',function(e){if(Math.abs(e.deltaY)>Math.abs(e.deltaX)&&t.scrollWidth>t.clientWidth){t.scrollLeft+=e.deltaY;e.preventDefault()}},{passive:false});t.addEventListener('click',function(e){var b=e.target.closest('.brt');if(b)b.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'})})})})();</script></body></html>
