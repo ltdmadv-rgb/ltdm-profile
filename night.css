@@ -187,3 +187,9 @@ html.wn #stage>.sw:first-child section.s>div:has(>.cbar){--lw:min(60vw,720px);--
 html.wn .nride{left:auto;right:7%;margin-left:0;width:min(25vw,40vh);bottom:128px}
 }
 @media (max-width:699px) and (orientation:portrait){html.wn #stage>.sw:first-child .xgreet span{letter-spacing:.2em!important;padding-left:.2em!important}}
+
+/* ---------- section titles: all caps, all white ---------- */
+html.wn .s .t{text-transform:uppercase!important;letter-spacing:-.02em!important;color:#fff!important}
+html.wn .s .t .l2,html.wn .s .t .gt{background:none!important;-webkit-text-fill-color:#fff!important;color:#fff!important}
+html.wn .s .t .l2::after{content:""!important}
+@media (max-width:1199px),(max-height:500px){html.wn .s .t{font-size:clamp(25px,7.5vw,54px)!important}}
