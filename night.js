@@ -12,9 +12,8 @@ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isInter
 secs.slice(1).forEach(function(s){io.observe(s)})}
 if(document.readyState==='complete')setTimeout(go,30);else addEventListener('load',function(){setTimeout(go,30)})})();
 ;(function(){
-function go(){var secs=[].slice.call(document.querySelectorAll('#stage>.sw section.s'));if(!secs.length)return;var L=secs[0],C=secs[secs.length-1];
-if(!L.querySelector('.nmoon')){var b=L.querySelector('.wbg');var h='<div class="nmoon"></div><div class="nglow p"></div><div class="nglow c"></div>';if(b)b.insertAdjacentHTML('afterend',h);else L.insertAdjacentHTML('afterbegin',h)}
-if(C&&!C.querySelector('.nrope')){var d=document.createElement('div');d.className='nrope';d.innerHTML='<div class="sw2"><i class="r"></i><img src="img/n-santarope.webp" alt="" decoding="async"></div>';var c=C.querySelector('.cnt');c?C.insertBefore(d,c):C.appendChild(d)}}
+function go(){var secs=[].slice.call(document.querySelectorAll('#stage>.sw section.s'));if(!secs.length)return;var L=secs[0];
+if(!L.querySelector('.nmoon')){var b=L.querySelector('.wbg');var h='<div class="nmoon"></div><div class="nglow p"></div><div class="nglow c"></div>';if(b)b.insertAdjacentHTML('afterend',h);else L.insertAdjacentHTML('afterbegin',h)}}
 if(document.readyState==='complete')setTimeout(go,60);else addEventListener('load',function(){setTimeout(go,60)})})();
 ;(function(){
 var lite=matchMedia('(pointer:coarse),(max-width:1199px)').matches,still=matchMedia('(prefers-reduced-motion:reduce)').matches;
